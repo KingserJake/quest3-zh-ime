@@ -1,0 +1,82 @@
+name: Build & Release Quest 3 Chinese IME APK
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Accept Android SDK Licenses
+        run: |
+          if [ -n "$ANDROID_HOME" ] && [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          fi
+
+      - name: Build Quest 3 Chinese IME APK
+        working-directory: android-ime
+        run: gradle assembleDebug --stacktrace
+
+      - name: Prepare Release APK Asset
+        run: |
+          mkdir -p release-assets
+          cp android-ime/app/build/outputs/apk/debug/app-debug.apk "release-assets/HorizonPinyin-v1.0.0-quest3.apk"
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HorizonPinyin-quest3-apk
+          path: release-assets/HorizonPinyin-v1.0.0-quest3.apk
+
+      - name: Publish APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v1.0.0' }}
+          name: "Horizon 中文输入法 v1.0.0 (Quest 3 APK)"
+          body: |
+            ## Meta Quest 3 中文全拼输入法安装包
+
+            - **应用名称**：Horizon 中文输入法
+            - **包名**：`com.horizonime.questpinyin`
+            - **服务组件**：`com.horizonime.questpinyin/.QuestPinyinImeService`
+            - **输入方案**：离线全拼（支持连拼、声母简拼、模糊音与词频记忆）
+
+            ### Quest 3 ADB 安装与启用步骤
+
+            1. 在手机 Meta Horizon App 中开启头显**开发者模式**，并用数据线连接电脑。
+            2. 下载本页面底部的 `HorizonPinyin-v1.0.0-quest3.apk`，在终端执行：
+
+            ```bash
+            adb install -r HorizonPinyin-v1.0.0-quest3.apk
+            adb shell ime enable com.horizonime.questpinyin/.QuestPinyinImeService
+            adb shell ime set com.horizonime.questpinyin/.QuestPinyinImeService
+            ```
+
+            ### 如需恢复 Quest 3 原生键盘
+
+            ```bash
+            adb shell ime reset
+            ```
+          files: release-assets/HorizonPinyin-v1.0.0-quest3.apk
+          make_latest: true

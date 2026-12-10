@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Horizon 中文输入法</string>
+    <string name="ime_service_name">Horizon 中文输入法 (全拼)</string>
+    <string name="subtype_zh_cn">简体中文（全拼）</string>
+</resources>

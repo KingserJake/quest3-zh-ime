@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="horizon_glass_bg">#B8121822</color>
+    <color name="horizon_glass_stroke">#26FFFFFF</color>
+    <color name="horizon_key_bg">#29FFFFFF</color>
+    <color name="horizon_accent_blue">#2E7CF6</color>
+    <color name="horizon_text_primary">#F1F5F9</color>
+</resources>

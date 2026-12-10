@@ -1,0 +1,6 @@
+{
+  "name": "Horizon Pinyin — Quest 3 中文输入法工作台",
+  "description": "面向 Meta Quest 3（Horizon OS）的中文全拼输入法曲面键盘交互模拟器与完整 Android APK 工程生成器。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

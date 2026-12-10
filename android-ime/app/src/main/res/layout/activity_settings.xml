@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0F17"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Meta Quest 3 离线中文全拼输入法设置"
+            android:textColor="#94A3B8"
+            android:textSize="14sp" />
+
+        <CheckBox
+            android:id="@+id/cb_initials"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="启用声母简拼（如 zg → 中国）"
+            android:textColor="#E6EDF7" />
+
+        <CheckBox
+            android:id="@+id/cb_fuzzy_z_zh"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="模糊音：z ↔ zh"
+            android:textColor="#E6EDF7" />
+
+        <CheckBox
+            android:id="@+id/cb_fuzzy_c_ch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="模糊音：c ↔ ch"
+            android:textColor="#E6EDF7" />
+
+        <CheckBox
+            android:id="@+id/cb_fuzzy_s_sh"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="模糊音：s ↔ sh"
+            android:textColor="#E6EDF7" />
+
+        <CheckBox
+            android:id="@+id/cb_fuzzy_n_l"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="模糊音：n ↔ l"
+            android:textColor="#E6EDF7" />
+
+        <Button
+            android:id="@+id/btn_open_ime_picker"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_key_action"
+            android:text="弹出系统输入法切换器"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btn_open_system_settings"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_key_cap"
+            android:text="尝试打开 Android 输入法设置"
+            android:textColor="#E6EDF7" />
+    </LinearLayout>
+</ScrollView>
